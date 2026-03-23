@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-medical-blue-start: #F0F8FF;
+  --color-medical-blue-end: #E0F2FE;
+  --color-medical-teal: #81E6D9;
+  
+  /* Dark Mode Colors */
+  --color-medical-dark-start: #121212;
+  --color-medical-dark-end: #1a1a1a;
+  --color-medical-dark-teal: #2a2a2a;
+}
+
+@utility bg-medical-pattern {
+  background: linear-gradient(135deg, var(--color-medical-blue-start) 0%, var(--color-medical-blue-end) 100%);
+  background-attachment: fixed;
+  position: relative;
+  transition: background 0.5s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(30deg, var(--color-medical-teal) 12%, transparent 12.5%, transparent 87%, var(--color-medical-teal) 87.5%, var(--color-medical-teal)),
+      linear-gradient(150deg, var(--color-medical-teal) 12%, transparent 12.5%, transparent 87%, var(--color-medical-teal) 87.5%, var(--color-medical-teal)),
+      linear-gradient(30deg, var(--color-medical-teal) 12%, transparent 12.5%, transparent 87%, var(--color-medical-teal) 87.5%, var(--color-medical-teal)),
+      linear-gradient(150deg, var(--color-medical-teal) 12%, transparent 12.5%, transparent 87%, var(--color-medical-teal) 87.5%, var(--color-medical-teal)),
+      linear-gradient(60deg, var(--color-medical-teal) 25%, transparent 25.5%, transparent 75%, var(--color-medical-teal) 75%, var(--color-medical-teal)),
+      linear-gradient(60deg, var(--color-medical-teal) 25%, transparent 25.5%, transparent 75%, var(--color-medical-teal) 75%, var(--color-medical-teal));
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+    opacity: 0.15;
+    pointer-events: none;
+    transition: opacity 0.5s ease, background-image 0.5s ease;
+  }
+}
+
+.dark .bg-medical-pattern {
+  background: linear-gradient(135deg, var(--color-medical-dark-start) 0%, var(--color-medical-dark-end) 100%);
+}
+
+.dark .bg-medical-pattern::before {
+  background-image: 
+    linear-gradient(var(--color-medical-dark-teal) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-medical-dark-teal) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.1;
+}
